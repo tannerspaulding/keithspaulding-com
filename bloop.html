@@ -234,7 +234,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
    website that sent someone here (search, social, typed) on the first visit only, and how long this
    visit lasted under its own random id.
    Never sends drawings, beats, voice recordings, names or anything typed.
-   Only runs on keith-spaulding.com, never in a preview. Honors Do Not Track and Global Privacy Control.
+   Only runs on keith.tandemstudio.org, never in a preview. Honors Do Not Track and Global Privacy Control.
    Fails quietly: the apps never wait on it. Every call gives up after 6 seconds, and after a failure it
    waits 1, 2, 4... up to 60 minutes before trying again, keeping its counts meanwhile.
 
@@ -244,7 +244,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
   var IDK = "ks-id", QK = "ks-q", BK = "ks-wait", SK = "ks-visit", FK = "ks-first";
   var noop = function () {};
   var host = location.hostname.replace(/^www\./, "");
-  var off = host !== "keith-spaulding.com" || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+  var off = host !== "keith.tandemstudio.org" || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
   if (off) { window.KS = { on: false, open: noop, ev: noop, card: noop, send: noop }; return; }
 
   var get = function (k, s) { try { return (s || localStorage).getItem(k); } catch (e) { return null; } };
@@ -274,7 +274,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
       ["search:ecosia", /ecosia\.org$/], ["search:brave", /search\.brave\.com$/], ["social:facebook", /(^|\.)(facebook\.com|fb\.com|messenger\.com)$/],
       ["social:instagram", /instagram\.com$/], ["social:youtube", /youtube\.com$|youtu\.be$/], ["social:reddit", /reddit\.com$/], ["social:pinterest", /pinterest\./],
       ["social:tiktok", /tiktok\.com$/], ["social:x", /(^|\.)(t\.co|x\.com|twitter\.com)$/], ["social:linkedin", /linkedin\.com$|lnkd\.in$/], ["social:discord", /discord(app)?\.com$/],
-      ["family:mitchell", /mitchellspaulding\.com$|quackersgame\.com$/], ["github", /github\.(com|io)$/]];
+      ["family:mitchell", /mitchell\.tandemstudio\.org$|quackersgame\.com$/], ["github", /github\.(com|io)$/]];
     for (var i = 0; i < m.length; i++) if (m[i][1].test(h)) return m[i][0];
     return "other";
   }
@@ -751,7 +751,7 @@ var SND = (function () {
   var micStream = null, rec = null;
   function setMic(on) {
     if (!on) { micOn = false; if (micStream) micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; renderMic(); renderPads(); return; }
-    if (inViewer()) { toast("Recording your voice works on keith-spaulding.com."); return; }
+    if (inViewer()) { toast("Recording your voice works on keith.tandemstudio.org."); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("This browser can't record sound."); return; }
     ensure();
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }).then(function (s) {
@@ -834,7 +834,7 @@ var SND = (function () {
   function sig() { return JSON.stringify([st.bpm, st.bars, st.events]); }
   function prepFile() {
     var share = $("shareGo"), dl = $("dlGo");
-    if (inViewer()) { share.disabled = dl.disabled = true; $("fileNote").textContent = "Sound files save on keith-spaulding.com. This preview can't save files."; return; }
+    if (inViewer()) { share.disabled = dl.disabled = true; $("fileNote").textContent = "Sound files save on keith.tandemstudio.org. This preview can't save files."; return; }
     if (!st.events.length) { share.disabled = dl.disabled = true; $("fileNote").textContent = "Make a loop first, then you can turn it into a sound file."; return; }
     var canShare = !!(navigator.share && navigator.canShare); share.hidden = !canShare;
     $("fileNote").textContent = "The sound file plays your loop a few times over.";
