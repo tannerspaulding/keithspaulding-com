@@ -563,6 +563,8 @@ var SND = (function () {
   }
   function tick() {
     if (!playing) return;
+    if (ctx.state !== "running") return; // iPhone can pause the sound clock; wait for it instead of piling up notes
+    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.03; // clock jumped ahead while paused: start from now
     while (nextT < ctx.currentTime + 0.12) {
       var step = nextStep, t = nextT, evs = byStep[step] || [];
       for (var i = 0; i < evs.length; i++) {
@@ -878,7 +880,7 @@ var SND = (function () {
       var open = document.createElement("button"); open.type = "button"; open.className = "open"; open.textContent = "Open";
       open.addEventListener("click", function () {
         stop(); pushUndo(); st.bpm = bt.bpm; st.bars = bt.bars; st.events = JSON.parse(JSON.stringify(bt.events)); st.id = bt.id; st.name = bt.name;
-        sheet(null); renderTransport(); changed(); KS.ev("bl", "reopen"); toast("Opened " + bt.name + ". Tap play!");
+        sheet(null); renderTransport(); changed(); KS.ev("bl", "reopen"); start(); toast("Playing " + bt.name + ".");
       });
       var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "Delete"; del.setAttribute("aria-label", "Delete " + bt.name);
       del.addEventListener("click", function () {
